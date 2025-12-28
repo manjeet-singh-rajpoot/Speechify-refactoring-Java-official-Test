@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -22,6 +22,7 @@ public class UserService {
 
     public UserService(ClientRepository clientRepository) {
         this.objectMapper = new ObjectMapper();
+        this.objectMapper.registerModule(new JavaTimeModule());
         this.clientRepository = clientRepository;
     }
       
@@ -146,6 +147,7 @@ public class UserService {
     public CompletableFuture<List<User>> getAllUsers() {
         return CompletableFuture.supplyAsync(() -> {
             try {
+                System.out.println("Fetching from database...");
                 ObjectNode root = loadDatabase();
                 ArrayNode users = getUsersArray(root);
 
@@ -167,6 +169,7 @@ public class UserService {
     public CompletableFuture<User> getUserByEmail(String email) {
         return CompletableFuture.supplyAsync(() -> {
             try {
+                System.out.println("Fecthing from databases...");
                 ObjectNode root = loadDatabase();
                 ArrayNode users = getUsersArray(root);
 
@@ -184,4 +187,7 @@ public class UserService {
             }
         });
     }
+
+
+    
 }
