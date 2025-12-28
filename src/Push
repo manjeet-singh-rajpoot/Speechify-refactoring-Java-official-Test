@@ -1,0 +1,54 @@
+  #pahle base me ye run kar lo phir code start karna#
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+
+LruCacheTest
+SsmlTest
+git clone  git@github.com:speechify-recruiting/cxp-functional-java-manjeet-singh-rajpoot.git
+cd cxp-functional-java-manjeet-singh-rajpoot
+
+# Clone the repo (SSH link test ke time milega)
+git clone git@github.com:speechify/refactoring-assignment.git
+
+cd refactoring-assignment
+code .
+
+# Refactor code as per instructions
+
+#Jab poora code complete ho jaye tab#
+# Push changes
+git add .
+git commit -m "Refactored as per instructions"
+git push origin main
+
+               //starting//
+
+//apne file ke folder me jaao open gitBase here//  git Base
+
+git clone
+cd 
+
+         //sabhi test cases run karo//
+
+1 ./gradlew test --tests "LruCacheTest"
+2 ./gradlew test --tests "SsmlTest"
+3  ./gradlew clean build
+4  ./gradlew run   
+
+
+./gradlew clean build         // :- compile karne ke liye
+
+./gradlew test --tests ""      //   :- test cases for cache//
+
+./gradlew test --tests ""      //     :- ssml test 
+
+./gradlew run                :- run 
+
+
+git status
+
+git add .
+
+git commit -m "Add new Assignemt"
+
+git push origin main
